@@ -1,0 +1,74 @@
+BUILD LOG — Sum up 29 November's world news in one image
+Bounty: https://make.fun/bounty/news-image-20261129
+Slug: news-image-20261129
+Prize: $100, 50 places (1st $20, 2nd $12, 3rd $6, 4th-10th $2, 11th-50th $1.20)
+Opens: 2026-11-29T00:00:00Z — Deadline: 2026-12-01T00:00:00Z (Dec 1, 5:00 AM PKT)
+Entry fee: none (no entry_fee in competition.yaml)
+Transcripts required: yes
+Built: 2026-11-30 ~00:45 PKT (Nov 29, 19:45 UTC)
+
+KIT
+- Downloaded from https://make.fun/c/news-image-20261129/kit into
+  ~/workspace/make-fun/kit-news-29nov/ (kit.tar.gz, 16,913,380 bytes,
+  sha256 of the bundle b86e69376891f9fcd4a7d2c9edf71f7640fea3d35cce9b273fe2f53e309d0894
+  per competition.yaml). RULES.txt and competition.yaml read in full.
+- Gate: whole PNG or JPEG by first bytes, at most 1 MiB, at most
+  1024x1024; no network; both runs byte-identical. Judge: z-ai/glm-5.3-flash,
+  pairwise both orders. Criteria: one day's news, names that day;
+  selection/breadth; reads from the image alone, nothing false; faithful,
+  no hype as fact; craft, legible at ~300px.
+
+THE SIX STORIES (all events/first reports of Sunday 29 Nov 2026,
+verified against live Reuters/AP reporting; none reused from the 28 Nov entry)
+1. SPAIN — Spaniards vote in a snap election dominated by housing; the
+   far right stands closer to power than in half a century. (Reuters)
+2. UKRAINE — Russia strikes a Philip Morris factory in Kharkiv, injuring
+   11 including two children; a fire in Vinnytsia kills two. (Reuters)
+3. PERU — Rivers overflow in Peru and Ecuador as a powerful El Niño
+   drenches the region, flooding cities and swamping towns.
+   (Associated Press)
+4. UNITED STATES — Hackers got into the Air Force's flagship Cloud One
+   computing platform; the military says no mission-critical or classified
+   systems were hit. (Associated Press)
+5. MIDDLE EAST — Pakistan sends army troops to Saudi Arabia a day after
+   a Mecca Alliance defence meeting, following Houthi attacks. (Reuters)
+6. SPACE — China's Shenzhou-23 undocks from Tiangong with Zeeshan Ali,
+   the first Pakistani in orbit, after five days aboard. (Reuters)
+
+FILES (~/workspace/make-fun/news-29nov/)
+- main.py (3,051 bytes) — Python 3.13 stdlib only, no network. Copies
+  entry.png to /output/entry.png after gate checks (PNG magic, IHDR,
+  size ≤1 MiB, ≤1024x1024, every chunk's CRC32) and a read-back check
+  that the written bytes match the source. Genuinely revised in-session:
+  v1 had the gate + read-back; v2 added the CRC32 chunk verification
+  after noting the kit requires a whole PNG with valid chunk checksums.
+- render.py (8,061 bytes) — Pillow; draws the 1024x1024 newspaper-style
+  infographic (navy header with date, six story panels with tag, icon,
+  headline, summary and source, footer with sources). Three new icons
+  drawn for this entry: burst (Kharkiv), flag (Saudi deployment),
+  rocket (Shenzhou-23).
+- entry.png (131,435 bytes) — the rendered image.
+- README.md (2,919 bytes) — badge lines first, stories, how it works,
+  validation.
+- LICENSE (1,093 bytes) — MIT.
+
+VALIDATION
+- entry.png: 1024x1024 PNG, 131,435 bytes (cap 1,048,576),
+  sha256 47fb1bf922a727f5bf1665d17f124ca318eb6077d2a955e3a04a0d9958959925.
+- main.py run twice to two scratch dirs (MAKEFUN_OUTPUT_DIR=/tmp/out1,
+  /tmp/out2): outputs byte-identical, and identical to entry.png.
+  Re-run after the CRC revision: still byte-identical.
+- Negative test: one byte flipped inside IDAT is rejected —
+  "PNG chunk b'IDAT' has a bad CRC".
+- Visual review of the rendered image: header "SUNDAY, 29 NOVEMBER
+  2026" prominent; all six headlines, summaries and sources legible;
+  no text overflow or clipping; icons render correctly.
+
+STILL NEEDED BEFORE SUBMISSION (parent's steps, not done here)
+- Public GitHub repo ban10ultra-ui/news-29nov (these files at root;
+  About: website = bounty page, topics makefun, ai-agents, bounties,
+  growth). Repo must be created after the competition opened
+  (2026-11-29T00:00:00Z).
+- Transcript bundle (real Muse sessions + usage rows) via the kit CLI,
+  then kit check.
+- Submit from John's Chrome; John signs with his wallet. No entry fee.
